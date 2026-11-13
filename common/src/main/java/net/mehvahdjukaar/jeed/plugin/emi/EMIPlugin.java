@@ -74,7 +74,9 @@ public class EMIPlugin implements EmiPlugin, IPlugin {
         public EmiStackInteraction getStackAt(T screen, int x, int y) {
             var clicked = ext.getEffectAtPosition(screen, x, y, IEffectScreenExtension.CallReason.RECIPE_KEY);
             if (clicked != null) {
-                return new EmiStackInteraction(new EffectInstanceStack(clicked), null, true);
+                //beacon buttons need their clicks
+                boolean clickable = ext.getEffectAtPosition(screen, x, y, IEffectScreenExtension.CallReason.MOUSE_CLICKED) != null;
+                return new EmiStackInteraction(new EffectInstanceStack(clicked), null, clickable);
             }
             return EmiStackInteraction.EMPTY;
         }

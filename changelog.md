@@ -1,1 +1,1 @@
-fixed tooltip rendering
+- fixed beacom effects being clickable with emi on
